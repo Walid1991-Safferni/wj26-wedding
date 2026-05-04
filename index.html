@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Walid &amp; Judy — July 29, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f7f0e3;
+    --parchment: #ede2cc;
+    --sand: #c9a96e;
+    --gold: #a07830;
+    --deep: #5a3e1b;
+    --ink: #2e1f0e;
+    --light-gold: #e8d5a3;
+    --muted: #8a7055;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: center; gap: 2rem;
+    padding: 1.1rem 2rem;
+    background: rgba(247,240,227,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 0.5px solid var(--light-gold);
+    letter-spacing: 0.12em;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  nav a:hover { color: var(--deep); }
+
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-ornament {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--sand);
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 13vw, 10rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--deep);
+    margin: 1.2rem 0 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1.1s 0.5s forwards;
+  }
+
+  .hero-amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sand);
+    display: block;
+    font-size: 0.7em;
+    margin: 0.2rem 0;
+  }
+
+  .hero-date {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.1s 0.9s forwards;
+  }
+
+  .divider-orn {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.8rem; margin: 1.8rem 0;
+    opacity: 0;
+    animation: fadeUp 1.1s 1.2s forwards;
+  }
+  .divider-orn::before, .divider-orn::after {
+    content: ''; width: 60px; height: 0.5px; background: var(--sand);
+  }
+  .divider-orn span { color: var(--sand); font-size: 14px; }
+
+  .hero-venue {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1.1s 1.4s forwards;
+  }
+
+  section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-header { text-align: center; margin-bottom: 3rem; }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--sand);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .detail-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border: 0.5px solid var(--light-gold);
+    background: rgba(255,255,255,0.4);
+    transition: all 0.3s;
+  }
+  .detail-card:hover {
+    background: rgba(255,255,255,0.7);
+    transform: translateY(-3px);
+  }
+
+  .detail-icon {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 1rem;
+  }
+
+  .detail-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--sand);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--deep);
+    line-height: 1.4;
+  }
+
+  .detail-sub {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 0.4rem;
+  }
+
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 12px;
+    bottom: 12px;
+    width: 0.5px;
+    background: var(--sand);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '\10047';
+    position: absolute;
+    left: -2rem;
+    top: 0.2rem;
+    color: var(--gold);
+    font-size: 14px;
+    background: var(--cream);
+    padding: 2px 0;
+    line-height: 1;
+  }
+
+  .timeline-time {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--deep);
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .timeline-time { font-size: 11px; }
+    .timeline-title { font-size: 21px; }
+  }
+
+  #rsvp {
+    background: var(--parchment);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+  .rsvp-inner { max-width: 600px; margin: 0 auto; }
+
+  .rsvp-form {
+    margin-top: 3rem;
+    display: flex; flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; }
+
+  .form-group label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--sand);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 0.5px solid var(--gold);
+    padding: 0.7rem 0;
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--deep);
+  }
+
+  .rsvp-deadline {
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 1rem;
+  }
+
+  .btn {
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 1rem;
+    transition: all 0.3s;
+  }
+  .btn:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .rsvp-success {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--deep);
+    font-style: italic;
+    display: none;
+  }
+
+  #photos { text-align: center; }
+
+  .photo-locked {
+    margin-top: 3rem;
+    padding: 3rem 2rem;
+    border: 0.5px solid var(--light-gold);
+    background: rgba(255,255,255,0.4);
+  }
+
+  .photo-locked p {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-size: 17px;
+  }
+
+  .password-input {
+    background: transparent;
+    border: none;
+    border-bottom: 0.5px solid var(--gold);
+    padding: 0.7rem 0;
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    outline: none;
+    text-align: center;
+    width: 240px;
+    letter-spacing: 0.1em;
+  }
+
+  .photo-error {
+    color: #a04040;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 1rem;
+    min-height: 22px;
+  }
+
+  .photo-content { display: none; margin-top: 2rem; }
+
+  .photo-content p {
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .photo-link {
+    display: inline-block;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .photo-link:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 0.5px solid var(--light-gold);
+    margin-top: 3rem;
+  }
+
+  .footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 22px;
+  }
+
+  .footer-date {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    nav { gap: 1.2rem; padding: 0.9rem 1rem; font-size: 10px; }
+    section { padding: 4rem 1.5rem; }
+    #rsvp { padding: 4rem 1.5rem; }
+    .hero-names { font-size: clamp(3.5rem, 15vw, 6rem); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#details">Details</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#photos">Photos</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-ornament">Together with their families</div>
+  <h1 class="hero-names">
+    Walid
+    <span class="hero-amp">&amp;</span>
+    Judy
+  </h1>
+  <div class="hero-date">29 July 2026</div>
+  <div class="divider-orn"><span>&#10047;</span></div>
+  <div class="hero-venue">Sheraton Hotel · Damascus, Syria</div>
+</section>
+
+<section id="details">
+  <div class="section-header">
+    <div class="section-eyebrow">The Celebration</div>
+    <h2 class="section-title">Save the <em>date</em></h2>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">&#10047;</div>
+      <div class="detail-label">When</div>
+      <div class="detail-value">Wednesday<br>July 29, 2026</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">&#10047;</div>
+      <div class="detail-label">Where</div>
+      <div class="detail-value">Sheraton Hotel</div>
+      <div class="detail-sub">Swimming Pool</div>
+      <div class="detail-sub">Damascus, Syria</div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="section-header">
+    <div class="section-eyebrow">The Evening</div>
+    <h2 class="section-title">Sche<em>dule</em></h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">08:30 PM</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Welcome</div>
+        <div class="timeline-desc">Greetings, drinks &amp; refreshments, guests get seated</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">09:30 PM</div>
+      <div class="timeline-content">
+        <div class="timeline-title">The Bride &amp; Groom Enter</div>
+        <div class="timeline-desc">Followed by the first dance</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">11:00 PM</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Dinner</div>
+        <div class="timeline-desc">A feast under the night sky</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">12:00 AM</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Happy Birthday, Lea</div>
+        <div class="timeline-desc">Celebrating the bride&rsquo;s sister</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">02:00 AM</div>
+      <div class="timeline-content">
+        <div class="timeline-title">The Night Softens</div>
+        <div class="timeline-desc">Music lowers &mdash; but we keep dancing until 3 AM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="rsvp-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Kindly Reply</div>
+      <h2 class="section-title">RSV<em>P</em></h2>
+    </div>
+
+    <p class="rsvp-deadline">Please respond by June 15, 2026</p>
+
+    <form class="rsvp-form" id="rsvpForm" onsubmit="handleRSVP(event)">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="attending">Will you attend?</label>
+        <select id="attending" required>
+          <option value="">— Select —</option>
+          <option value="yes">Joyfully accepts</option>
+          <option value="no">Regretfully declines</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message for the couple (optional)</label>
+        <textarea id="message" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send RSVP</button>
+    </form>
+
+    <div class="rsvp-success" id="rsvpSuccess">
+      Thank you. Your reply has been received with love.
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="section-header">
+    <div class="section-eyebrow">Memories</div>
+    <h2 class="section-title">Our <em>moments</em></h2>
+  </div>
+
+  <div class="photo-locked" id="photoLocked">
+    <p>This album is private. Please enter the password shared with your invitation.</p>
+    <input type="password" id="photoPassword" class="password-input" placeholder="Password" onkeypress="if(event.key==='Enter') checkPassword()"/>
+    <div>
+      <button onclick="checkPassword()" class="btn" style="margin-top:1.5rem;">Unlock</button>
+    </div>
+    <div class="photo-error" id="photoError"></div>
+  </div>
+
+  <div class="photo-content" id="photoContent">
+    <p>Welcome — here are our shared memories.</p>
+    <a href="#" class="photo-link" id="photoAlbumLink" target="_blank" rel="noopener">Open Album</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-names">Walid &amp; Judy</div>
+  <div class="footer-date">29 . 07 . 2026</div>
+</footer>
+
+<script>
+  const PHOTO_PASSWORD = 'walidjudy26';
+  const GOOGLE_ALBUM_URL = 'https://photos.app.goo.gl/REPLACE_ME';
+
+  function checkPassword() {
+    const input = document.getElementById('photoPassword').value.trim().toLowerCase();
+    const error = document.getElementById('photoError');
+    if (input === PHOTO_PASSWORD) {
+      document.getElementById('photoLocked').style.display = 'none';
+      document.getElementById('photoContent').style.display = 'block';
+      document.getElementById('photoAlbumLink').href = GOOGLE_ALBUM_URL;
+      error.textContent = '';
+    } else {
+      error.textContent = 'Incorrect password. Please try again.';
+    }
+  }
+
+  function handleRSVP(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const attending = document.getElementById('attending').value;
+    const message = document.getElementById('message').value;
+
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpSuccess').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
